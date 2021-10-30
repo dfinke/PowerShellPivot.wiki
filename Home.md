@@ -17,6 +17,26 @@ When data from PowerShell arrays table needs to be summarized so that they can b
 - Raw - Return the raw data instead of the formatted pivot table.
 ### Examples
 
+Using `Get-Process` what are the average number of handles per company.
+
+```powershell
+ps | psp company handles # use the alias for New-PSPivotTable
+
+Company                      average_Handles
+-------                      ---------------
+[missing]                            395.436
+Dell Technologies                        749
+Docker Inc.                              859
+Intel Corporation                    618.333
+Microsoft Corporation                419.157
+Node.js                                  632
+NVIDIA Corporation                       564
+RealDimensions Software, LLC             204
+RealNetworks, Inc.                       316
+Realtek Semiconductor                    356
+```
+
+Let's find out the minimum and maximum number of handles per company along with the average.
 
 ```powershell
 Get-Process | New-PSPivotTable Company Handles -agg min, max, average
