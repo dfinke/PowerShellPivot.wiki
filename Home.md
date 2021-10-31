@@ -21,7 +21,9 @@ Using `Get-Process` what are the average number of handles per company.
 
 ```powershell
 ps | psp company handles # use the alias for New-PSPivotTable
+```
 
+```powershell
 Company                      average_Handles
 -------                      ---------------
 [missing]                            395.436
@@ -41,6 +43,9 @@ Let's find out the minimum and maximum number of handles per company along with 
 ```powershell
 Get-Process | New-PSPivotTable Company Handles -agg min, max, average
 
+```
+
+```powershell
 Company                      min_Handles max_Handles average_Handles
 -------                      ----------- ----------- ---------------
 [missing]                              0        6907         395.436
@@ -100,7 +105,9 @@ Texas,12,10,40
 Arizona,9,7,12
 Florida,0,14,190
 "@
+```
 
+```powershell
 $data
 
 State   Apple Orange Banana
@@ -108,8 +115,9 @@ State   Apple Orange Banana
 Texas   12    10     40
 Arizona 9     7      12
 Florida 0     14     190
+```
 
-
+```powershell
 $data | Invoke-PSMelt State
 
 Name    variable value
@@ -129,8 +137,9 @@ The names of 'variable' and 'value' properties can be customized.
 
 ```powershell
 $data | Invoke-PSMelt State -VarName Fruit -ValueName Weight
+```
 
-
+```powershell
 State   Fruit  Weight
 -----   -----  ------
 Texas   Apple  12
