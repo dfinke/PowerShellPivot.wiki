@@ -23,7 +23,7 @@ Using `Get-Process` what are the average number of handles per company.
 ps | psp company handles # use the alias for New-PSPivotTable
 ```
 
-```powershell
+```
 Company                      average_Handles
 -------                      ---------------
 [missing]                            395.436
@@ -45,7 +45,7 @@ Get-Process | New-PSPivotTable Company Handles -agg min, max, average
 
 ```
 
-```powershell
+```
 Company                      min_Handles max_Handles average_Handles
 -------                      ----------- ----------- ---------------
 [missing]                              0        6907         395.436
@@ -58,6 +58,28 @@ NVIDIA Corporation                   387         781             564
 RealDimensions Software, LLC         204         204             204
 RealNetworks, Inc.                   316         316             316
 Realtek Semiconductor                356         356             356
+```
+
+Select the properties you want, pipe it to `New-PSPivotTable`, it creates a pivot table, auto detects numeric fields, and performs the aggregation on those.
+
+```powershell
+Get-Process | 
+    Select-Object Company, cpu,npm,pm | 
+    New-PSPivotTable Company -agg Mean
+```
+
+```
+Company                        Mean_CPU         Mean_NPM          Mean_PM
+-------                        --------         --------          -------
+Dell Technologies      2.04166666666667 47509.3333333333 37210794.6666667
+Dell Technologies Inc.           0.0625            18624          5267456
+Docker Inc.                        3.75            57932         74774528
+Intel Corporation                0.9375 38266.6666666667         24555520
+Microsoft Corporation  2.48058252427185 29443.4174757282 39601480.0776699
+Node.js                        1.984375            87360         41193472
+NVIDIA Corporation             1.328125 40829.3333333333 37714602.6666667
+RealNetworks, Inc.             0.109375            21544          2736128
+Realtek Semiconductor          0.140625            22352          5177344
 ```
 
 ### List of Aggregation Funtions
