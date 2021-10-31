@@ -129,7 +129,7 @@ Florida,0,14,190
 "@
 ```
 
-```powershell
+```
 $data
 
 State   Apple Orange Banana
@@ -141,7 +141,9 @@ Florida 0     14     190
 
 ```powershell
 $data | Invoke-PSMelt State
+```
 
+```
 Name    variable value
 ----    -------- -----
 Texas   Apple    12
