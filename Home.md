@@ -1,6 +1,6 @@
 # Welcome to the PowerShell Pivot wiki
 
-# New-PSPivotTable
+# New-PSPivotTable [[source]](https://github.com/dfinke/PowerShellPivot/blob/master/Public/New-PivotTable.ps1#L1)
 
 Create a spreadsheet-style pivot table from an array of data.
 
@@ -82,7 +82,7 @@ RealNetworks, Inc.             0.109375            21544          2736128
 Realtek Semiconductor          0.140625            22352          5177344
 ```
 
-### List of Aggregation Funtions
+### List of Aggregation Functions
 
 |Name|Description|
 |---|---|
@@ -103,7 +103,7 @@ Realtek Semiconductor          0.140625            22352          5177344
 |Variance|Variance is the calculation of how far a set of values is from the average value (the mean)|
 
 
-# Invoke-PSMelt
+# Invoke-PSMelt [[source]](https://github.com/dfinke/PowerShellPivot/blob/master/Public/Invoke-PSMelt.ps1#L1)
 
 Unpivot a given array from wide format to long format.
 
